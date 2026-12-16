@@ -2,27 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ابطال التايتنز + تريكسي</title>
 <style>
 body { margin:0; background:#1a1a2e; color:white; font-family:Arial; text-align:center; }
-h1 { color:#ff66cc; }
-#choose button { font-size:20px; margin:5px; padding:10px 15px; border-radius:12px; cursor:pointer; border:0; }
-#game { width:100%; height:420px; background:linear-gradient(#2b1055, #7597de); position:relative; overflow:hidden; border-bottom:10px solid #ff66cc; }
-#road { position:absolute; bottom:0; width:100%; height:80px; background:#222; }
-#hero { position:absolute; bottom:80px; left:110px; font-size:65px; transition:bottom 0.3s; }
-#villain { position:absolute; bottom:80px; left:10px; font-size:65px; }
-#pizza { position:absolute; bottom:150px; font-size:40px; }
-#score { font-size:24px; font-weight:bold; padding:10px; color:#ffcc00; }
-#jumpBtn { font-size:24px; padding:12px 30px; background:#ff66cc; color:white; border:0; border-radius:12px; cursor:pointer; margin:5px; }
+h1 { color:#ff66cc; font-size:22px; }
+#choose { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; padding:5px; }
+#choose button { font-size:16px; padding:8px 10px; border-radius:10px; cursor:pointer; border:0; }
+#game { width:95%; height:300px; margin:10px auto; background:linear-gradient(#2b1055, #7597de); position:relative; overflow:hidden; border:3px solid #ff66cc; border-radius:15px; }
+#road { position:absolute; bottom:0; width:100%; height:60px; background:#222; }
+#hero { position:absolute; bottom:60px; left:80px; font-size:50px; }
+#villain { position:absolute; bottom:60px; left:5px; font-size:50px; }
+#pizza { position:absolute; bottom:120px; font-size:30px; left:300px; }
+#score { font-size:18px; color:#ffcc00; }
+#jumpBtn { font-size:20px; padding:10px 20px; background:#ff66cc; color:white; border:0; border-radius:10px; margin:5px; }
 </style>
 </head>
 <body>
 <h1>⚡ ابطال التايتنز + تريكسي 👑 ⚡</h1>
 <div id="choose">
-<p>اختار بطلك:</p>
 <button onclick="pick('🦸‍♂️','روبن')">🦸‍♂️ روبن</button>
 <button onclick="pick('👽','ستار فاير')">👽 ستار فاير</button>
 <button onclick="pick('🐻','بيست بوي')">🐻 بيست بوي</button>
 <button onclick="pick('🤖','سايبورغ')">🤖 سايبورغ</button>
 <button onclick="pick('🦇','رايفن')">🦇 رايفن</button>
-<button onclick="pick('🦄
+<button onclick="pick('🦄','تريكسي')" style="background:#ff66cc;color:white;border:2px solid gold;">🦄 تريكسي 👑</button>
+</div>
+<div id="score">البطل: روبن | البيتزا: 0</div>
+<div id="game"><div id="road"></div><div id="hero">🦸‍♂️</div><div id="villain">😈</div><div id="pizza">🍕</div></div>
+<button id="jumpBtn" onclick="jump()">اقفز ⬆️</button>
+<button id="jumpBtn" onclick="startGame()">ابدأ اللعب ▶️</button>
+<p>تريكسي تقفز اعلى من الكل! ✨</p>
+<script>
+let heroEl=document.getElementById('hero');
+let villainEl=document.getElementById('villain');
+let pizzaEl=document.getElementById('pizza');
+let heroName='روبن'; let score=0, distance=0, playing=false; let pizzaX=300;
+function pick(e,n){ heroEl.innerText=e; heroName=n; document.getElementById('score').innerText='البطل: '+heroName+' | البيتزا: '+score; }
+function jump(){ if(!playing) return; if(heroName==='تريكسي'){ heroEl.style.bottom='200px'; setTimeout(()=>{heroEl.style.bottom='60px';},600); } else { heroEl.style.bottom='160px'; setTimeout(()=>{heroEl.style.bottom='60px';},400); } }
+function startGame(){ playing=true; score=0; distance=0; pizzaX=300; villainEl.style.left='5px'; alert(heroName+' خمط البيتزا! اهرب من سلايد!'); }
+setInterval(()=>{ if(!playing) return; distance++; pizzaX-=5; if(pizzaX<0){ pizzaX=300; } pizzaEl.style.left=pizzaX+'px'; if(pizzaX>70&&pizzaX<130){ score++; pizzaX=300; } document.getElementById('score').innerText='البطل: '+heroName+' | البيتزا: '+score; if(distance%100==0){ villainEl.style.left=(parseInt(villainEl.style.left||5)+5)+'px'; } if(parseInt(villainEl.style.left||5)>=70){ playing=false; alert('مكشك سلايد! '+heroName+' جمع '+score+' بيتزا'); villainEl.style.left='5px'; } },30);
+</script>
+</body>
+</html>
